@@ -1,0 +1,23 @@
+=== Task 1: Manual symmetric quantization (zero-point 0) ===
+
+fc1.weight: shape (128, 6272), max|W| = 0.3526, per-channel max|W| min/median/max = 0.0177/0.2327/0.3526
+conv4.weight: shape (128, 128, 3, 3), max|W| = 0.3430, per-channel max|W| min/median/max = 0.0475/0.2243/0.3430
+
+int8 example (fc1, per-tensor, scale = max|W|/127 = 0.002777):
+  W     = [-0.00612, 0.00049, 0.0008, 0.01037, 0.00994]
+  q     = [-2, 0, 0, 4, 4]
+  W_hat = [-0.00555, 0.0, 0.0, 0.01111, 0.01111]
+
+Tensor        Bits Scheme               MSE  SQNR dB   Max err   Zeros Levels
+fc1.weight       8 per-tensor     6.438e-07    33.23   0.00139    6.4%    207
+fc1.weight       8 per-channel    2.129e-07    38.03   0.00139    2.1%    255
+fc1.weight       4 per-tensor     1.523e-04     9.49   0.02519   70.3%     14
+fc1.weight       4 per-channel    6.654e-05    13.08   0.02519   31.8%     15
+fc1.weight       2 per-tensor     1.324e-03     0.10   0.17631   99.8%      3
+fc1.weight       2 per-channel    1.179e-03     0.60   0.17623   88.2%      3
+conv4.weight     8 per-tensor     6.091e-07    36.96   0.00135    2.5%    206
+conv4.weight     8 per-channel    2.578e-07    40.69   0.00135    1.3%    249
+conv4.weight     4 per-tensor     2.038e-04    11.71   0.02450   43.2%     14
+conv4.weight     4 per-channel    8.517e-05    15.50   0.02449   24.3%     15
+conv4.weight     2 per-tensor     2.859e-03     0.25   0.17152   99.2%      3
+conv4.weight     2 per-channel    2.412e-03     0.98   0.17143   93.6%      3

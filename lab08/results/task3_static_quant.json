@@ -1,0 +1,46 @@
+{
+  "backend": "qnnpack",
+  "n_calib": 500,
+  "rows": [
+    {
+      "model": "Baseline fp32",
+      "acc": 0.9263,
+      "size_bytes": 4181682,
+      "b1_ms": 0.6219374997726845,
+      "b1_1thread_ms": 0.7938960000046791,
+      "b256_ms": 106.88429149990952
+    },
+    {
+      "model": "Static int8 (500 train imgs)",
+      "acc": 0.9256,
+      "size_bytes": 1053960,
+      "b1_ms": 4.137021000133245,
+      "b1_1thread_ms": 5.039062500145519,
+      "b256_ms": 97.74158300001545
+    }
+  ],
+  "calibration_study": [
+    {
+      "calibration": "500 random train images",
+      "acc": 0.9256
+    },
+    {
+      "calibration": "Gaussian noise (500)",
+      "acc": 0.9257
+    },
+    {
+      "calibration": "One class only (500 x \"trouser\")",
+      "acc": 0.9254
+    },
+    {
+      "calibration": "All-zero (background) images",
+      "acc": 0.6691
+    }
+  ],
+  "other_seed_accs": [
+    0.9249,
+    0.9257,
+    0.9251,
+    0.9253
+  ]
+}

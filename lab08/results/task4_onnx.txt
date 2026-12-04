@@ -1,0 +1,10 @@
+=== Task 4: ONNX export (opset 17, onnx 1.16.1, onnxruntime 1.18.0, CPU EP) ===
+
+File size: 3.99 MiB, onnx.checker: passed
+Max |PyTorch - ONNX Runtime| over 10,000 x 10 logits: 3.05e-05
+Outputs above atol 0.0001: 0 -> PASS
+Same predicted class: 100.00%, ONNX test acc: 92.63%
+
+Runtime          b1 ms  b1 1thr  b256 ms
+PyTorch          1.372    0.994    129.4
+ONNX Runtime     0.541    1.577    151.7

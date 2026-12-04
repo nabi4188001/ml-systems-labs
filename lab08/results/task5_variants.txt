@@ -1,0 +1,10 @@
+=== Task 5: Variant comparison (CPU, backend = qnnpack) ===
+
+Model                      Test acc  Size MiB  Size x   b1 ms  b1 1thr  b256 ms Speed-up b256
+Baseline fp32                92.63%      3.99    1.0x   0.869    0.863    104.0         1.00x
+Pruned (structured 50%)      92.91%      1.77    2.3x   0.591    0.483     55.7         1.87x
+Distilled student            91.75%      0.38   10.5x   0.443    0.323     36.8         2.82x
+Dynamic quant (baseline)     92.61%      1.69    2.4x   2.452    2.449    118.1         0.88x
+Static quant (baseline)      92.56%      1.01    4.0x   4.997    5.866     96.4         1.08x
+Pruned + static quant        92.96%      0.45    8.9x   4.735    4.773     39.3         2.65x
+Distilled + static quant     91.71%      0.10   39.4x   3.863    3.825     27.8         3.74x

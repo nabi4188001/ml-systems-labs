@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "tensor": "fc1.weight",
+      "bits": 8,
+      "scheme": "per-tensor",
+      "mse": 6.438114041884546e-07,
+      "sqnr_db": 33.22777509689331,
+      "max_abs_err": 0.0013883239589631557,
+      "zero_frac": 0.0644182488322258,
+      "levels_used": 207,
+      "scale": 0.002776648150756955
+    },
+    {
+      "tensor": "fc1.weight",
+      "bits": 8,
+      "scheme": "per-channel",
+      "mse": 2.1293377017173043e-07,
+      "sqnr_db": 38.032917976379395,
+      "max_abs_err": 0.0013882853090763092,
+      "zero_frac": 0.020661022514104843,
+      "levels_used": 255,
+      "scale": null
+    },
+    {
+      "tensor": "fc1.weight",
+      "bits": 4,
+      "scheme": "per-tensor",
+      "mse": 0.00015225098468363285,
+      "sqnr_db": 9.489761590957642,
+      "max_abs_err": 0.025188099592924118,
+      "zero_frac": 0.702974259853363,
+      "levels_used": 14,
+      "scale": 0.05037632957100868
+    },
+    {
+      "tensor": "fc1.weight",
+      "bits": 4,
+      "scheme": "per-channel",
+      "mse": 6.654451135545969e-05,
+      "sqnr_db": 13.084239959716797,
+      "max_abs_err": 0.025186315178871155,
+      "zero_frac": 0.31843286752700806,
+      "levels_used": 15,
+      "scale": null
+    },
+    {
+      "tensor": "fc1.weight",
+      "bits": 2,
+      "scheme": "per-tensor",
+      "mse": 0.001323530450463295,
+      "sqnr_db": 0.09802347980439663,
+      "max_abs_err": 0.17631177604198456,
+      "zero_frac": 0.9982523918151855,
+      "levels_used": 3,
+      "scale": 0.3526343107223511
+    },
+    {
+      "tensor": "fc1.weight",
+      "bits": 2,
+      "scheme": "per-channel",
+      "mse": 0.001179490820504725,
+      "sqnr_db": 0.5984171479940414,
+      "max_abs_err": 0.17623057961463928,
+      "zero_frac": 0.8823715448379517,
+      "levels_used": 3,
+      "scale": null
+    },
+    {
+      "tensor": "conv4.weight",
+      "bits": 8,
+      "scheme": "per-tensor",
+      "mse": 6.091011073294794e-07,
+      "sqnr_db": 36.95959806442261,
+      "max_abs_err": 0.0013505443930625916,
+      "zero_frac": 0.02495659701526165,
+      "levels_used": 206,
+      "scale": 0.002701083431020379
+    },
+    {
+      "tensor": "conv4.weight",
+      "bits": 8,
+      "scheme": "per-channel",
+      "mse": 2.578111093498592e-07,
+      "sqnr_db": 40.69347381591797,
+      "max_abs_err": 0.0013495930470526218,
+      "zero_frac": 0.013468424789607525,
+      "levels_used": 249,
+      "scale": null
+    },
+    {
+      "tensor": "conv4.weight",
+      "bits": 4,
+      "scheme": "per-tensor",
+      "mse": 0.00020378768385853618,
+      "sqnr_db": 11.71471118927002,
+      "max_abs_err": 0.02450220286846161,
+      "zero_frac": 0.4316881000995636,
+      "levels_used": 14,
+      "scale": 0.04900537058711052
+    },
+    {
+      "tensor": "conv4.weight",
+      "bits": 4,
+      "scheme": "per-channel",
+      "mse": 8.517052629031241e-05,
+      "sqnr_db": 15.503597259521484,
+      "max_abs_err": 0.024489421397447586,
+      "zero_frac": 0.2426079660654068,
+      "levels_used": 15,
+      "scale": null
+    },
+    {
+      "tensor": "conv4.weight",
+      "bits": 2,
+      "scheme": "per-tensor",
+      "mse": 0.002858550986275077,
+      "sqnr_db": 0.2450312301516533,
+      "max_abs_err": 0.1715182363986969,
+      "zero_frac": 0.9915974736213684,
+      "levels_used": 3,
+      "scale": 0.34303760528564453
+    },
+    {
+      "tensor": "conv4.weight",
+      "bits": 2,
+      "scheme": "per-channel",
+      "mse": 0.0024116565473377705,
+      "sqnr_db": 0.9833364188671112,
+      "max_abs_err": 0.17142535746097565,
+      "zero_frac": 0.9356960654258728,
+      "levels_used": 3,
+      "scale": null
+    }
+  ],
+  "example_int8": {
+    "w": [
+      -0.006121361628174782,
+      0.0004906630492769182,
+      0.0007981183007359505,
+      0.010372450575232506,
+      0.00994347408413887
+    ],
+    "q": [
+      -2,
+      0,
+      0,
+      4,
+      4
+    ],
+    "w_hat": [
+      -0.00555329630151391,
+      0.0,
+      0.0,
+      0.01110659260302782,
+      0.01110659260302782
+    ],
+    "scale": 0.002776648150756955
+  },
+  "channel_max_abs": {
+    "fc1.weight": {
+      "min": 0.017747893929481506,
+      "median": 0.23265403509140015,
+      "max": 0.3526343107223511
+    },
+    "conv4.weight": {
+      "min": 0.04753974825143814,
+      "median": 0.2242991328239441,
+      "max": 0.34303760528564453
+    }
+  }
+}

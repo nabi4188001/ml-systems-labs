@@ -1,0 +1,5 @@
+=== Task 2: Dynamic PTQ (backend = qnnpack, torch 2.3.1) ===
+
+Model                    Test acc  Size MiB   b1 ms  b1 1thr  b256 ms
+Baseline fp32              92.63%      3.99   1.045    0.878    103.4
+Dynamic int8 (Linear)      92.61%      1.69   1.991    2.098    104.5
