@@ -1,0 +1,9 @@
+=== Task 6: CodeCarbon 2.4.2, offline, country POL, power: Battery Power ===
+CPU power method: constant TDP model (Apple M1, TDP 10.0 W) - powermetrics needs root
+
+Run         device  time s  CPU W  GPU W  RAM W  energy Wh   gCO2eq  Wh/1k img     acc
+training       mps   184.1    5.0    0.0    3.0      0.409    0.259     0.0009  92.63%
+inference      cpu    15.2    5.0    0.0    3.0      0.034    0.021     0.0034  92.63%
+
+Grid carbon intensity used: 633 gCO2eq/kWh (Poland)
+One training run = 12 x the energy of one 10k-image inference run (= 121,343 single-image predictions)

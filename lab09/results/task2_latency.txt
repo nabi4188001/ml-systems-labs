@@ -1,0 +1,17 @@
+=== Task 2: batch-1 latency, PyTorch 2.3.1 CPU, 8 threads, power: Battery Power ===
+
+Series                           n     p50     p95     p99    mean     std     min     max  (ms)
+Protocol run (block 1)         100   0.668   1.336   1.498   0.799   0.262   0.565   1.669
+Pooled 10 blocks              1000   0.630   1.346   1.508   0.756   0.260   0.533   1.733
+
+Block p50 range: 0.612 - 0.668 ms; block p99 range: 1.418 - 1.570 ms
+Warm-up calls of block 1 (ms): 4.06, 1.40, 1.00, 0.88, 0.99, 1.02, 1.03, 1.18, 1.02, 1.31
+
+Cold start (5 fresh processes):
+ run  import s  load ms  call1 ms  call2 ms  call3 ms  settled after
+   1      1.10     14.5     16.00      0.73      0.64         1 calls
+   2      1.11      5.9      1.95      1.63      1.75        18 calls
+   3      1.04      5.8      2.64      2.45      1.81        39 calls
+   4      1.02      5.3      5.39      1.26      0.70        18 calls
+   5      1.04      5.4      1.33      0.88      0.85        12 calls
+First call / warm p50: 4.2x (median over 5 processes)

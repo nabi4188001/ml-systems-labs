@@ -1,0 +1,29 @@
+=== Task 5: roofline, Apple M1, power: Battery Power ===
+Peaks: memory 68.2 GB/s (LPDDR4X-4266 x 128 bit); NEON fp32 542 GFLOP/s (derived); AMX fp32 ~1.5 TFLOP/s (unofficial)
+Ridge points: NEON 7.9 FLOP/B, AMX 22.0 FLOP/B
+
+Matmul (C = A @ B):
+    n    p50 ms    p95 ms  AI F/B  GFLOP/s    best  %NEON  %AMX  bound (roof)
+  128     0.005     0.006    21.3    875.3   915.2   162%   58%        memory
+  256     0.029     0.031    42.7   1156.2  1242.8   213%   77%       compute
+  512     0.200     0.211    85.3   1339.0  1345.0   247%   89%       compute
+ 1024     2.163     2.403   170.7    993.0  1011.2   183%   66%       compute
+ 2048    19.059    20.175   341.3    901.4   925.8   166%   60%       compute
+
+Element-wise add (c = a + b), AI = 1/12 FLOP/B:
+         N     MiB    p50 ms    p95 ms    GB/s    best  %peak BW
+      1024    0.01    0.0007    0.0007    18.4    19.7       27%
+      4096    0.05    0.0009    0.0010    53.7    59.0       79%
+     16384    0.19    0.0025    0.0026    78.6    81.4      115%
+     65536    0.75    0.0158    0.0242    49.9   123.4       73%
+    262144    3.00    0.0175    0.0232   180.2   185.5      264%
+   1048576   12.00    0.1309    0.1733    96.1   126.1      141%
+   4194304   48.00    1.0703    1.2041    47.0    50.6       69%
+  16777216  192.00    4.3898    4.8697    45.9    48.3       67%
+  67108864  768.00   17.5466   21.0071    45.9    48.7       67%
+Median DRAM-regime bandwidth (> 24 MiB): 45.9 GB/s (67% of 68.25 GB/s)
+
+Lab 7 CNN forward (bytes = estimate):
+batch   p50 ms   GFLOP  MB est  AI F/B  GFLOP/s
+    1    0.632   0.118     5.2    22.7    186.1
+  128   56.795  15.061   133.2   113.1    265.2

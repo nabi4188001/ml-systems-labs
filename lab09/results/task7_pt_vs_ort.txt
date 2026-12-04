@@ -1,0 +1,16 @@
+=== Task 7: PyTorch 2.3.1 vs ONNX Runtime 1.18.0 (CPU EP), 8 threads, 10 interleaved blocks x (10 warm-up + 100), power: Battery Power ===
+
+Batch 1:
+runtime            p50      p95      p99     block-median range     CV
+PyTorch          0.588    1.345    1.708      0.558 - 0.629       3.7%
+ONNX Runtime     0.834    1.122    2.005      0.796 - 0.864       2.1%
+ORT - PT (median of block medians): +0.247 ms (+41.9%), 95% bootstrap CI [+0.224, +0.259] ms, Mann-Whitney p = 0.00018
+Largest run-to-run spread: 0.071 ms -> difference EXCEEDS run-to-run variation
+
+Batch 128:
+runtime            p50      p95      p99     block-median range     CV
+PyTorch         57.535   93.193  147.709     56.656 - 61.287      2.3%
+ONNX Runtime   110.463  165.849  217.223    101.613 - 118.910     4.8%
+ORT - PT (median of block medians): +52.197 ms (+91.0%), 95% bootstrap CI [+46.543, +55.243] ms, Mann-Whitney p = 0.00018
+Largest run-to-run spread: 17.297 ms -> difference EXCEEDS run-to-run variation
+

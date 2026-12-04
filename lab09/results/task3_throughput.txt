@@ -1,0 +1,15 @@
+=== Task 3: throughput vs batch, PyTorch CPU 8 threads, 3 rotated rounds x (10 warm-up + 100 calls), power: Battery Power ===
+
+batch   p50 ms   p95 ms   ms/img    img/s   img/s range  gain vs prev
+    1    0.698    2.516   0.6985     1432    650-1453               -
+    2    2.184    4.712   1.0922      916    716-1336            -36%
+    4    3.691    7.314   0.9228     1084    908-1115            +18%
+    8    6.511    7.843   0.8139     1229   1220-1333            +13%
+   16   16.274   19.667   1.0171      983    951-991             -20%
+   32   23.994   26.657   0.7498     1334   1303-1335            +36%
+   64   35.953   46.256   0.5618     1780   1753-1797            +33%
+  128   58.005   74.976   0.4532     2207   2160-2213            +24%
+
+First doubling with < 10% gain: batch 2 -> throughput stops improving after batch 1
+Smallest batch reaching 90% of peak throughput: 128
+Peak throughput: 2207 img/s at batch 128 (1.5x batch 1)
