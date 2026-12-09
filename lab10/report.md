@@ -135,12 +135,12 @@ artifact. CI needs no dataset download, because the model and the regression set
 
 | Run | Commit | Result | Link |
 | :--- | :--- | :--- | :--- |
-| Passing | lab10 as committed | ✅ 38 passed | _(add Actions run URL)_ |
-| Deliberately failing | regression threshold raised above the model's accuracy (see below) | ❌ `test_regression_accuracy_on_fixed_1000` | _(add Actions run URL)_ |
+| Passing | `main` @ 72a8b1e | ✅ 38 passed | [run 48282387273](https://github.com/nabi4188001/ml-systems-labs/actions/runs/48282387273) |
+| Deliberately failing | `ci-fail-demo`, threshold raised above the model's accuracy (see below) | ❌ test step failed: `accuracy 0.9240 < threshold 0.9700` | [run 48282416376](https://github.com/nabi4188001/ml-systems-labs/actions/runs/48282416376) |
 
 The failing run is produced on a separate branch `ci-fail-demo`, by setting `LAB8_ACC = 0.99` in
 `tests/test_regression.py` (so the threshold is 0.97 > 0.924). The test then fails with
-`accuracy 0.9240 < threshold 0.9700`, which is exactly the message a real regression would produce. The branch is
+`accuracy 0.9240 < threshold 0.9700`. `test_threshold_matches_meta` fails as well, because the threshold no longer matches `model_meta.json`. Both are exactly the message a real regression would produce. The branch is
 not merged.
 
 ### Task 6: Monitoring, drift and retraining (`results/task6_drift.txt`, `results/drift_demo_*`)
