@@ -1,0 +1,24 @@
+=== Task 6: drift detection (feature: mean pixel intensity; window 200 vs 5000 training images; alert if KS p < 0.01 or PSI > 0.2) ===
+
+Part A: detector sensitivity, 50 random windows of 200 per shift; accuracy on fixed 1000 (reference 0.9240)
+shift                    mean int.     acc drop pts  KS p (med) PSI (med) alert rate
+none                        0.2895  0.9240      0.0    5.24e-01     0.053         0%
+brightness +0.02            0.3093  0.9300     -0.6    3.13e-02     0.081        32%
+brightness +0.05            0.3388  0.9260     -0.2    1.62e-06     0.253       100%
+brightness +0.10            0.3870  0.8800      4.4    2.49e-18     1.165       100%
+brightness +0.20            0.4767  0.7980     12.6    2.27e-56     3.669       100%
+contrast x0.8               0.2316  0.9260     -0.2    1.51e-06     0.366       100%
+contrast x0.6               0.1737  0.9160      0.8    6.04e-29     2.087       100%
+gaussian noise sd 0.10      0.3094  0.8470      7.7    9.19e-03     0.097        54%
+horizontal flip             0.2895  0.7190     20.5    6.46e-01     0.047         0%
+
+Part B: live service, 1000 HTTP requests, 4 simulated days of 250 requests (days 2-4: brightness +0.05)
+In-service alerts written to logs/alerts.jsonl: 1 (first one after request #349)
+Live /drift at the end: KS p=3.13e-05, PSI=0.191, alert=True
+
+Daily batch job + retraining policy (retrain if drift alert 3 consecutive days or accuracy drop > 5 pts):
+day    traffic            mean int.       KS p     PSI  alert streak     acc  retrain
+day 1  clean                 0.2976   1.43e-01   0.029  False      0  0.9000    False
+day 2  brightness +0.05      0.3387   1.21e-07   0.201   True      1  0.9240    False
+day 3  brightness +0.05      0.3327   4.93e-07   0.232   True      2  0.9120    False
+day 4  brightness +0.05      0.3369   4.01e-07   0.217   True      3  0.9560     True   <- drift alert on 3 consecutive days (>= 3)

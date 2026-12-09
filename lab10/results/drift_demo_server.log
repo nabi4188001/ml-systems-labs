@@ -1,0 +1,2 @@
+2026-12-09 11:17:39,176 INFO lab10.api: loaded fashion-bigcnn-baseline@53d0871bf00e in 10 ms, torch threads=1, logs -> lab10/logs/drift_demo
+2026-12-09 11:17:40,156 WARNING lab10.monitoring: DRIFT ALERT: KS p=3.13e-05 (thr 0.01), PSI=0.146 (thr 0.2), mean intensity 0.328 vs ref 0.287

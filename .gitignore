@@ -17,3 +17,7 @@ __pycache__/
 # Default IDE ignored files
 /shelf/
 /workspace.xml
+
+# Lab 10 runtime logs (evidence copies are in lab10/results/)
+lab10/logs/
+lab10/pytest-report.xml

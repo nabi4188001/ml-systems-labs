@@ -1,0 +1,12 @@
+=== Task 4: Locust load test, uvicorn 1 worker, torch threads 4, 5s warm-up + 40s measured per level, power: Battery Power ===
+
+Client-side (Locust, end-to-end HTTP):
+ conc    reqs  fail    req/s      p50      p95      p99    srv p50  srv p99 model p50 model p99  (ms)
+    1   18888     0    475.8     1.83     3.46     5.37       0.76     2.52     0.715     2.385
+   10   22077     0    556.2    16.17    25.43    53.98       8.54    31.93     7.917    30.956
+   50   19272     0    485.3    99.58   132.07   196.31      79.24   142.39    79.058   141.810
+  100   21876     0    550.1   175.15   232.06   272.86      14.66   105.11    13.742   104.311
+
+Lab 9 offline (batch 1, 8 threads, pooled 1000 calls): p50 0.630  p95 1.346  p99 1.508 ms
+Online/offline p50 ratio at concurrency 1: 2.9x
+Service start-up (process start -> /health OK): 1.7 s

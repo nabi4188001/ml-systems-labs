@@ -1,0 +1,8 @@
+# Serving + test dependencies for lab10 (CI and Docker). torch is installed separately from the CPU wheel index.
+numpy==1.26.4
+scipy==1.13.1
+fastapi==0.111.0
+uvicorn==0.30.1
+pydantic==2.14.1
+pytest==8.2.2
+httpx==0.27.0

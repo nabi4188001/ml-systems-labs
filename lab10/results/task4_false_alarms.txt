@@ -1,0 +1,10 @@
+=== Task 4 side-finding: drift alerts raised during the CLEAN load tests (before the alert cooldown existed) ===
+
+alerts written          : 202
+drift checks (approx.)  : 4589  (one every 50 requests, ~229455 requests incl. warm-up)
+false-alarm rate        : 4.4% of checks
+alerts with KS p<0.01   : 194, with PSI>0.2: 18
+median KS p / PSI       : 5.34e-03 / 0.127
+cause: Locust replays only 200 distinct images with replacement, so a 200-request window holds duplicates
+       (not i.i.d.); plus ~10 checks/s at 500-900 req/s -> many chances for a p<0.01 false positive.
+fix  : alert cooldown (ALERT_COOLDOWN_S=300, one alert per incident) + retraining decided by the daily job.

@@ -1,0 +1,12 @@
+=== Task 1: final model artifact ===
+
+artifact        : lab10/model/baseline.pt (copied from lab07/checkpoints/baseline.pt)
+sha256          : 53d0871bf00ec957b954999e3d62ffc184e0fbe0aa5a1c2eff70e6a447af88b2
+parameters      : 1,044,490
+input schema    : 28x28 float32, normalized (pixel/255 - 0.286)/0.353, range [-0.8102, 2.0227]
+output schema   : 10 softmax probabilities (T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot)
+Lab 8 accuracy  : 0.9263
+re-check, 10k   : 0.9263 (service preprocessing path)
+regression set  : 1000 test images, seed 42, accuracy 0.9240
+CI threshold    : Lab 8 acc - 0.02 = 0.9063  (margin +0.0177)
+drift reference : 5000 train images, mean intensity 0.2868 +- 0.1239

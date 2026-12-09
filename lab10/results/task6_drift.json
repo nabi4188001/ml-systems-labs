@@ -1,0 +1,145 @@
+{
+  "sensitivity": [
+    {
+      "shift": "none",
+      "mean_intensity": 0.2895404100418091,
+      "accuracy": 0.924,
+      "acc_drop_pts": 0.0,
+      "ks_p_median": 0.5242434535620735,
+      "psi_median": 0.05334135341318061,
+      "alert_rate": 0.0
+    },
+    {
+      "shift": "brightness +0.02",
+      "mean_intensity": 0.3093257546424866,
+      "accuracy": 0.93,
+      "acc_drop_pts": -0.6000000000000005,
+      "ks_p_median": 0.03133460276370895,
+      "psi_median": 0.08088149414743119,
+      "alert_rate": 0.32
+    },
+    {
+      "shift": "brightness +0.05",
+      "mean_intensity": 0.33879849314689636,
+      "accuracy": 0.926,
+      "acc_drop_pts": -0.20000000000000018,
+      "ks_p_median": 1.6216068285792327e-06,
+      "psi_median": 0.253212573999439,
+      "alert_rate": 1.0
+    },
+    {
+      "shift": "brightness +0.10",
+      "mean_intensity": 0.3869680166244507,
+      "accuracy": 0.88,
+      "acc_drop_pts": 4.400000000000004,
+      "ks_p_median": 2.4866730775252744e-18,
+      "psi_median": 1.1653293900254633,
+      "alert_rate": 1.0
+    },
+    {
+      "shift": "brightness +0.20",
+      "mean_intensity": 0.4767443537712097,
+      "accuracy": 0.798,
+      "acc_drop_pts": 12.6,
+      "ks_p_median": 2.2675153143621495e-56,
+      "psi_median": 3.6686531770199045,
+      "alert_rate": 1.0
+    },
+    {
+      "shift": "contrast x0.8",
+      "mean_intensity": 0.23163233697414398,
+      "accuracy": 0.926,
+      "acc_drop_pts": -0.20000000000000018,
+      "ks_p_median": 1.5143989741312115e-06,
+      "psi_median": 0.36638261662007393,
+      "alert_rate": 1.0
+    },
+    {
+      "shift": "contrast x0.6",
+      "mean_intensity": 0.17372426390647888,
+      "accuracy": 0.916,
+      "acc_drop_pts": 0.8000000000000007,
+      "ks_p_median": 6.03814549111054e-29,
+      "psi_median": 2.087420442224584,
+      "alert_rate": 1.0
+    },
+    {
+      "shift": "gaussian noise sd 0.10",
+      "mean_intensity": 0.3093814253807068,
+      "accuracy": 0.847,
+      "acc_drop_pts": 7.700000000000006,
+      "ks_p_median": 0.009189239827392021,
+      "psi_median": 0.09695973296639096,
+      "alert_rate": 0.54
+    },
+    {
+      "shift": "horizontal flip",
+      "mean_intensity": 0.28954043984413147,
+      "accuracy": 0.719,
+      "acc_drop_pts": 20.500000000000007,
+      "ks_p_median": 0.6461328489162902,
+      "psi_median": 0.047073445593509095,
+      "alert_rate": 0.0
+    }
+  ],
+  "days": [
+    {
+      "day": "day 1",
+      "traffic": "clean",
+      "n": 250,
+      "accuracy": 0.9,
+      "ks_p": 0.14286813946878923,
+      "psi": 0.028733189220031697,
+      "mean_intensity": 0.29764312,
+      "drift_alert": false,
+      "streak": 0,
+      "retrain": false,
+      "reasons": []
+    },
+    {
+      "day": "day 2",
+      "traffic": "brightness +0.05",
+      "n": 250,
+      "accuracy": 0.924,
+      "ks_p": 1.207620630015796e-07,
+      "psi": 0.2006814872421877,
+      "mean_intensity": 0.33872756000000004,
+      "drift_alert": true,
+      "streak": 1,
+      "retrain": false,
+      "reasons": []
+    },
+    {
+      "day": "day 3",
+      "traffic": "brightness +0.05",
+      "n": 250,
+      "accuracy": 0.912,
+      "ks_p": 4.931955415275363e-07,
+      "psi": 0.2320582719852932,
+      "mean_intensity": 0.33271496,
+      "drift_alert": true,
+      "streak": 2,
+      "retrain": false,
+      "reasons": []
+    },
+    {
+      "day": "day 4",
+      "traffic": "brightness +0.05",
+      "n": 250,
+      "accuracy": 0.956,
+      "ks_p": 4.009729635923806e-07,
+      "psi": 0.2169676401129809,
+      "mean_intensity": 0.33687059999999996,
+      "drift_alert": true,
+      "streak": 3,
+      "retrain": true,
+      "reasons": [
+        "drift alert on 3 consecutive days (>= 3)"
+      ]
+    }
+  ],
+  "n_alerts": 1,
+  "n_requests": 1000,
+  "demo_shift": 0.05,
+  "reference_accuracy": 0.924
+}

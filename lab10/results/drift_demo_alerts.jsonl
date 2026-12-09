@@ -1,0 +1,1 @@
+{"level":"ALERT","type":"input_drift","suppressed_since_last":0,"time":"2026-12-09T10:17:40.153+00:00","feature":"mean_intensity","window":200,"n_current":200,"ks_stat":0.1684,"ks_p":3.127891924594241e-05,"psi":0.14583023380712995,"current_mean":0.32772951941937206,"reference_mean":0.28682544788457454,"alert":true}
