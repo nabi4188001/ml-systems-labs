@@ -8,7 +8,7 @@ import torch
 from app import preprocessing as pp
 from app.model import MODEL_PATH, META_PATH, file_sha256, load_model, predict_proba
 
-LAB8_ACC = 0.9263
+LAB8_ACC = 0.99   # DELIBERATE FAILURE for the CI demo (real value: 0.9263)
 THRESHOLD = LAB8_ACC - 0.02            # 0.9063
 
 
